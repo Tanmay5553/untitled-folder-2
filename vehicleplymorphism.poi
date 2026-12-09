@@ -1,0 +1,18 @@
+class BMW:
+	def drive(self):
+		return "BMW is driving."
+
+
+class Ferrari:
+	def drive(self):
+		return "Ferrari is driving."
+
+
+# Polymorphism: the same method call works for different vehicle classes.
+def start_driving(vehicle):
+	print(vehicle.drive())
+
+
+vehicles = [BMW(), Ferrari()]
+for vehicle in vehicles:
+	start_driving(vehicle)
