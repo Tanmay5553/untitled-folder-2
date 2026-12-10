@@ -25,10 +25,10 @@ screen=pygame.display.set_mode((SCREEN_WIDTH,SCREEEN_HEIGHT))
 pygame.display.set_caption("Sprite Collision")
 all_sprites=pygame.sprite.Group()
 
-sprite1=Sprite(pygame.colour("black"),20,30)
+sprite1=Sprite(pygame.Color("black"),20,30)
 sprite1.rect.x,sprite1.rect.y=random.randint(0,SCREEN_WIDTH-sprite1.rect.width),random.randint(0,SCREEEN_HEIGHT-sprite1.rect.height)
 all_sprites.add(sprite1)
-sprite2=Sprite(pygame.colour("red"),20,30)
+sprite2=Sprite(pygame.Color("red"),20,30)
 sprite2.rect.x,sprite2.rect.y=random.randint(0,SCREEN_WIDTH-sprite2.rect.width),random.randint(0,SCREEEN_HEIGHT-sprite2.rect.height)
 all_sprites.add(sprite2)
 
@@ -36,16 +36,24 @@ running,Won=True,False
 clock=pygame.time.Clock()
 while running:
     for event in pygame.event.get():
-        if event.type==pygame.QUITor(event.type==pygame.KEYDOWN and event.key==pygame.K_x):
+        if event.type==pygame.QUIT or(event.type==pygame.KEYDOWN and event.key==pygame.K_x):
             running=False
-            if not Won:
+    if not Won:
                 keys=pygame.key.get_pressed()
                 x_change=(keys[pygame.K_RIGHT]-keys[pygame.K_LEFT])*MOVEMENT_SPEED
                 y_change=(keys[pygame.K_DOWN]-keys[pygame.K_UP])*MOVEMENT_SPEED
 
                 sprite1.move(x_change,y_change)
-                if sprite1.rect.collidedict(sprite2.rect):
+                if sprite1.rect.colliderect(sprite2.rect):
                     all_sprites.remove(sprite2)
                     Won=True
+    screen.blit(backgroound_image,(0,0))
+    all_sprites.draw(screen)
+    if Won:
+         Win_text=font.render("you Win!!",True,pygame.Color('black'))
+         screen.blit(Win_text,((SCREEN_WIDTH-Win_text.get_width())//2,(SCREEEN_HEIGHT-Win_text.get_height())//2))
+    pygame.display.flip()
+    clock.tick(90)
+pygame.quit()
 
         
